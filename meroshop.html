@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Easy Laxmi Traders - Online Liquor Shop Nepal</title>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- GLOBAL STYLES --- */
+        :root {
+            --primary-gold: #c29b38;
+            --dark-bg: #111111;
+            --nav-black: #050505;
+            --sale-orange: #e08c1a;
+            --light-bg: #f5f5f5;
+            --text-color: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            position: relative;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- AGE VERIFICATION POPUP --- */
+        #ageModal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #000;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            color: #fff;
+        }
+
+        #ageModal h2 {
+            font-size: 2rem;
+            margin-bottom: 25px;
+        }
+
+        .age-btns {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .btn-age-yes {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-age-no {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-age-yes:hover { background-color: #218838; }
+        .btn-age-no:hover { background-color: #c82333; }
+
+        .age-disclaimer {
+            margin-top: 30px;
+            font-size: 0.85rem;
+            color: #aaa;
+            max-width: 500px;
+            line-height: 1.4;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: var(--nav-black);
+            color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            border-bottom: 1px solid #222;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            font-size: 2.2rem;
+            color: var(--primary-gold);
+        }
+
+        .brand-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: #fff;
+            text-transform: uppercase;
+        }
+
+        .brand-subtitle {
+            font-size: 0.7rem;
+            color: var(--primary-gold);
+            letter-spacing: 2px;
+            display: block;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: #222;
+            border-radius: 20px;
+            padding: 5px 15px;
+            width: 30%;
+        }
+
+        .search-box input {
+            background: transparent;
+            border: none;
+            color: #fff;
+            outline: none;
+            padding: 8px;
+            width: 100%;
+        }
+
+        .search-box button {
+            background: transparent;
+            border: none;
+            color: #aaa;
+            cursor: pointer;
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cart-btn {
+            background-color: #222;
+            padding: 8px 15px;
+            border-radius: 5px;
+            border: 1px solid #444;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            position: relative;
+        }
+
+        .cart-badge {
+            background-color: var(--sale-orange);
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: bold;
+            padding: 2px 7px;
+            border-radius: 10px;
+        }
+
+        /* --- CATEGORY NAVIGATION --- */
+        nav.nav-categories {
+            background-color: #000;
+            padding: 12px 5%;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        nav.nav-categories ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav.nav-categories a {
+            color: #ddd;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        nav.nav-categories a:hover, nav.nav-categories a.active {
+            color: var(--primary-gold);
+        }
+
+        .special-deal {
+            color: var(--sale-orange) !important;
+        }
+
+        /* --- HERO BANNER --- */
+        .hero-banner {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1527281400683-1aae777175f8?q=80&w=1200&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            height: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero-banner h1 {
+            font-size: 2.8rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .hero-banner p {
+            font-size: 1.2rem;
+            color: var(--primary-gold);
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        /* --- PRODUCT SECTION --- */
+        .container {
+            max-width: 1250px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ddd;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 80px;
+            height: 2px;
+            background-color: var(--primary-gold);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            padding: 15px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .sale-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--sale-orange);
+            color: white;
+            font-size: 0.85rem;
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        .product-img-box {
+            height: 220px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            padding: 10px;
+        }
+
+        .product-img-box img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+        .product-title {
+            font-size: 1.05rem;
+            font-weight: bold;
+            color: #111;
+            margin-bottom: 10px;
+            min-height: 42px;
+        }
+
+        .price-box {
+            margin-bottom: 15px;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #888;
+            font-size: 0.9rem;
+            margin-right: 8px;
+        }
+
+        .new-price {
+            color: var(--sale-orange);
+            font-size: 1.15rem;
+            font-weight: bold;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-add-cart, .btn-buy-now {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        .btn-add-cart {
+            background-color: var(--sale-orange);
+            color: white;
+        }
+
+        .btn-add-cart:hover {
+            background-color: #c97911;
+        }
+
+        .btn-buy-now {
+            background-color: #222;
+            color: white;
+        }
+
+        .btn-buy-now:hover {
+            background-color: #000;
+        }
+
+        /* --- CART SIDEBAR DRAWER --- */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            z-index: 2000;
+        }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100%;
+            background-color: #fff;
+            box-shadow: -4px 0 15px rgba(0,0,0,0.2);
+            z-index: 2001;
+            transition: right 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-drawer.open {
+            right: 0;
+        }
+
+        .cart-header {
+            background-color: var(--nav-black);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-cart {
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        .cart-body {
+            padding: 20px;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding: 12px 0;
+        }
+
+        .cart-item-details h4 {
+            font-size: 0.95rem;
+        }
+
+        .cart-item-details p {
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 5px;
+        }
+
+        .qty-btn {
+            background: #eee;
+            border: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .cart-footer {
+            padding: 20px;
+            border-top: 1px solid #eee;
+            background-color: #f9f9f9;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background-color: var(--primary-gold);
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .checkout-btn:hover {
+            background-color: #a8832a;
+        }
+
+        /* --- CHECKOUT MODAL --- */
+        .modal-checkout {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .checkout-box {
+            background: #fff;
+            width: 90%;
+            max-width: 500px;
+            padding: 25px;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .checkout-box h3 {
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--nav-black);
+            color: #888;
+            padding: 30px 5%;
+            text-align: center;
+            margin-top: 50px;
+            font-size: 0.9rem;
+            border-top: 1px solid #222;
+        }
+
+        footer p {
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .top-bar { flex-direction: column; gap: 15px; }
+            .search-box { width: 100%; }
+            .cart-drawer { width: 100%; right: -100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- AGE VERIFICATION POPUP OVERLAY -->
+    <div id="ageModal">
+        <i class="fa-solid fa-wine-glass-empty" style="font-size: 3rem; color: var(--primary-gold); margin-bottom: 15px;"></i>
+        <h2>Are you of legal drinking age (18 or older)?</h2>
+        <div class="age-btns">
+            <button class="btn-age-yes" onclick="verifyAge(true)">YES, I AM 18 OR OLDER</button>
+            <button class="btn-age-no" onclick="verifyAge(false)">NO, I AM UNDER 18</button>
+        </div>
+        <div class="age-disclaimer">
+            THE ALCOHOL PRODUCTS ON THIS WEBSITE ARE INTENDED FOR ADULTS ONLY.<br>
+            By entering this website, you certify that you are of legal drinking age in Nepal (18+).
+        </div>
+    </div>
+
+    <!-- MAIN HEADER -->
+    <header>
+        <div class="top-bar">
+            <div class="logo-container">
+                <i class="fa-solid fa-crown logo-icon"></i>
+                <div>
+                    <span class="brand-name">Easy Laxmi Traders</span>
+                    <span class="brand-subtitle">PREMIUM LIQUOR STORE • NEPAL</span>
+                </div>
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search liquor, whisky, wine..." onkeyup="filterProducts()">
+                <button><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+
+            <div class="user-actions">
+                <div class="cart-btn" onclick="toggleCart()">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span>Cart</span>
+                    <span class="cart-badge" id="cartCount">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- CATEGORIES BAR -->
+        <nav class="nav-categories">
+            <ul>
+                <li><a href="#" class="active" onclick="filterCategory('all', this)">All Spirits</a></li>
+                <li><a href="#" onclick="filterCategory('whisky', this)">Whisky</a></li>
+                <li><a href="#" onclick="filterCategory('wine', this)">Wine</a></li>
+                <li><a href="#" onclick="filterCategory('beer', this)">Beer</a></li>
+                <li><a href="#" onclick="filterCategory('gin', this)">Gin</a></li>
+                <li><a href="#" class="special-deal" onclick="filterCategory('sale', this)"><i class="fa-solid fa-fire"></i> Special Offers</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO BANNER -->
+    <div class="hero-banner">
+        <h1>EASY LAXMI TRADERS</h1>
+        <p>INDULGE IN PREMIUM SPIRITS & CELEBRATIONS</p>
+    </div>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <div class="container">
+        <h2 class="section-title" id="categoryTitle">Featured Liquors in Nepal</h2>
+        <div class="products-grid" id="productsGrid">
+            <!-- Dynamic JS product rendering -->
+        </div>
+    </div>
+
+    <!-- CART SIDEBAR DRAWER -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Your Shopping Cart</h3>
+            <span class="close-cart" onclick="toggleCart()">&times;</span>
+        </div>
+        <div class="cart-body" id="cartItemsContainer">
+            <p style="text-align: center; color: #888; margin-top: 30px;">Your cart is empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">Rs 0</span>
+            </div>
+            <button class="checkout-btn" onclick="openCheckout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- CHECKOUT MODAL -->
+    <div class="modal-checkout" id="checkoutModal">
+        <div class="checkout-box">
+            <span style="float: right; cursor: pointer; font-size: 1.2rem;" onclick="closeCheckout()">&times;</span>
+            <h3>Complete Your Purchase</h3>
+            <form onsubmit="handleCheckout(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" required placeholder="Ram Bahadur">
+                </div>
+                <div class="form-group">
+                    <label>Delivery Address in Nepal</label>
+                    <input type="text" required placeholder="Kathmandu, Nepal">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" required placeholder="98XXXXXXXX">
+                </div>
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <select id="paymentMethod">
+                        <option value="esewa">eSewa Wallet</option>
+                        <option value="khalti">Khalti Wallet</option>
+                        <option value="cod">Cash on Delivery</option>
+                    </select>
+                </div>
+                <button type="submit" class="checkout-btn" style="margin-top: 15px;">Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p><strong>Easy Laxmi Traders</strong> — Authorized Retailer & Wholesale Liquor Vendor</p>
+        <p>Kathmandu, Nepal | Contact: +977 9804464516, info@easylaxmitraders.com.np</p>
+        <p style="font-size: 0.75rem; color: #555; margin-top: 10px;">Drink Responsibly. Driving under the influence of alcohol is illegal.</p>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- REAL NEPAL LIQUOR DATA WITH ONLINE MARKET MRP ---
+        const products = [
+            {
+                id: 1,
+                name: "The Balvenie 12 Years DoubleWood 700ML",
+                category: "whisky",
+                oldPrice: 20560,
+                price: 19000,
+                onSale: true,
+                image: "https://images.unsplash.com/photo-1527281400683-1aae777175f8?q=80&w=300&auto=format&fit=crop"
+            },
+            {
+                id: 2,
+                name: "The Glenlivet 12 Years 1L",
+                category: "whisky",
+                oldPrice: 14380,
+                price: 13300,
+                onSale: true,
+                image: "https://images.unsplash.com/photo-1569529465841-dfecdab7503b?q=80&w=300&auto=format&fit=crop"
+            },
+            {
+                id: 3,
+                name: "The Whistler Triple Oak Irish 700ML",
+                category: "whisky",
+                oldPrice: 6315,
+                price: 5930,
+                onSale: true,
+                image: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=300&auto=format&fit=crop"
+            },
+            {
+                id: 4,
+                name: "Glenfiddich Malt 12 Years 1L",
+                category: "whisky",
+                oldPrice: 16705,
+                price: 14200,
+                onSale: true,
+                image: "https://images.unsplash.com/photo-1582839015494-b159f816361a?q=80&w=300&auto=format&fit=crop"
+            },
+            {
+                id: 5,
+                name: "Old Durbar Black Chimney 750ML",
+                category: "whisky",
+                oldPrice: 3850,
+                price: 3650,
+                onSale: false,
+                image: "https://images.unsplash.com/photo-1527281400683-1aae777175f8?q=80&w=300&auto=format&fit=crop"
+            },
+            {
+                id: 6,
+                name: "Bombay Sapphire London Dry Gin 750ML",
+                category: "gin",
+                oldPrice: 5800,
+                price: 5400,
+                onSale: true,
+                image: "https://images.unsplash.com/photo-1608885898957-a559228e8749?q=80&w=300&auto=format&fit=crop"
+            },
+            {
+                id: 7,
+                name: "Barahsinghe Craft Beer 650ML (Case of 12)",
+                category: "beer",
+                oldPrice: 4200,
+                price: 3950,
+                onSale: false,
+                image: "https://images.unsplash.com/photo-1608270586620-248524c67de9?q=80&w=300&auto=format&fit=crop"
+            },
+            {
+                id: 8,
+                name: "Jacob's Creek Cabernet Sauvignon 750ML",
+                category: "wine",
+                oldPrice: 2800,
+                price: 2550,
+                onSale: true,
+                image: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?q=80&w=300&auto=format&fit=crop"
+            }
+        ];
+
+        let cart = [];
+
+        // --- AGE CHECK ---
+        function verifyAge(isLegal) {
+            if (isLegal) {
+                document.getElementById('ageModal').style.display = 'none';
+            } else {
+                alert("Sorry, you must be 18 or older to browse alcohol products at Easy Laxmi Traders.");
+                window.location.href = "https://www.google.com";
+            }
+        }
+
+        // --- RENDER PRODUCTS ---
+        function renderProducts(items) {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+
+            if (items.length === 0) {
+                grid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; font-size: 1.1rem; padding: 40px;">No liquor products found.</p>`;
+                return;
+            }
+
+            items.forEach(prod => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    ${prod.onSale ? '<div class="sale-badge">Sale!</div>' : ''}
+                    <div class="product-img-box">
+                        <img src="${prod.image}" alt="${prod.name}">
+                    </div>
+                    <div class="product-title">${prod.name}</div>
+                    <div class="price-box">
+                        ${prod.oldPrice ? `<span class="old-price">Rs ${prod.oldPrice.toLocaleString()}</span>` : ''}
+                        <span class="new-price">Rs ${prod.price.toLocaleString()}</span>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-add-cart" onclick="addToCart(${prod.id})">Add To Cart</button>
+                        <button class="btn-buy-now" onclick="buyNow(${prod.id})">Buy Now</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // --- FILTER CATEGORY ---
+        function filterCategory(cat, element) {
+            document.querySelectorAll('.nav-categories a').forEach(a => a.classList.remove('active'));
+            if(element) element.classList.add('active');
+
+            const title = document.getElementById('categoryTitle');
+
+            if (cat === 'all') {
+                title.innerText = "Featured Liquors in Nepal";
+                renderProducts(products);
+            } else if (cat === 'sale') {
+                title.innerText = "Special Discounts & Deals";
+                renderProducts(products.filter(p => p.onSale));
+            } else {
+                title.innerText = cat.toUpperCase() + " Collection";
+                renderProducts(products.filter(p => p.category === cat));
+            }
+        }
+
+        // --- SEARCH FUNCTIONALITY ---
+        function filterProducts() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = products.filter(p => p.name.toLowerCase().includes(query));
+            renderProducts(filtered);
+        }
+
+        // --- CART SYSTEM ---
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            const existing = cart.find(item => item.id === id);
+
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            updateCartUI();
+            toggleCart(true); // Open sidebar
+        }
+
+        function updateCartUI() {
+            const cartContainer = document.getElementById('cartItemsContainer');
+            const cartCount = document.getElementById('cartCount');
+            const cartTotal = document.getElementById('cartTotal');
+
+            cartContainer.innerHTML = '';
+            let total = 0;
+            let totalItems = 0;
+
+            if (cart.length === 0) {
+                cartContainer.innerHTML = `<p style="text-align: center; color: #888; margin-top: 30px;">Your cart is empty.</p>`;
+            } else {
+                cart.forEach(item => {
+                    total += item.price * item.qty;
+                    totalItems += item.qty;
+
+                    const cartItem = document.createElement('div');
+                    cartItem.className = 'cart-item';
+                    cartItem.innerHTML = `
+                        <div class="cart-item-details">
+                            <h4>${item.name}</h4>
+                            <p>Rs ${item.price.toLocaleString()} x ${item.qty}</p>
+                            <div class="qty-controls">
+                                <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+                                <span>${item.qty}</span>
+                                <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+                            </div>
+                        </div>
+                        <div>
+                            <strong>Rs ${(item.price * item.qty).toLocaleString()}</strong>
+                        </div>
+                    `;
+                    cartContainer.appendChild(cartItem);
+                });
+            }
+
+            cartCount.innerText = totalItems;
+            cartTotal.innerText = `Rs ${total.toLocaleString()}`;
+        }
+
+        function changeQty(id, change) {
+            const item = cart.find(p => p.id === id);
+            if (item) {
+                item.qty += change;
+                if (item.qty <= 0) {
+                    cart = cart.filter(p => p.id !== id);
+                }
+            }
+            updateCartUI();
+        }
+
+        function toggleCart(forceOpen = false) {
+            const drawer = document.getElementById('cartDrawer');
+            const overlay = document.getElementById('cartOverlay');
+
+            if (forceOpen) {
+                drawer.classList.add('open');
+                overlay.style.display = 'block';
+            } else {
+                drawer.classList.toggle('open');
+                overlay.style.display = drawer.classList.contains('open') ? 'block' : 'none';
+            }
+        }
+
+        function buyNow(id) {
+            addToCart(id);
+            openCheckout();
+        }
+
+        // --- CHECKOUT MODAL ---
+        function openCheckout() {
+            if (cart.length === 0) {
+                alert("Your cart is empty!");
+                return;
+            }
+            document.getElementById('checkoutModal').style.display = 'flex';
+        }
+
+        function closeCheckout() {
+            document.getElementById('checkoutModal').style.display = 'none';
+        }
+
+        function handleCheckout(e) {
+            e.preventDefault();
+            const method = document.getElementById('paymentMethod').value;
+            alert(`Thank you for shopping with Easy Laxmi Traders!\nOrder placed successfully via ${method.toUpperCase()}. We will call you for confirmation.`);
+            cart = [];
+            updateCartUI();
+            closeCheckout();
+            toggleCart();
+        }
+
+        // INITIALIZE RENDER
+        renderProducts(products);
+    </script>
+</body>
+</html>
